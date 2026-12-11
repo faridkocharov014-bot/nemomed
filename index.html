@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoMed — Zamonaviy Multi-profil Klinika</title>
+    <meta name="description" content="NeoMed — Toshkentdagi eng zamonaviy multi-profil klinika. Terapiya, stomatologiya, ginekologiya, pediatriya, diagnostika va boshqa xizmatlar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0B6E4F;
+            --primary-dark: #08553C;
+            --primary-light: #E8F5F0;
+            --accent: #00A896;
+            --accent-soft: #E0F7F5;
+            --dark: #0F172A;
+            --gray: #64748B;
+            --light-gray: #F1F5F9;
+            --white: #FFFFFF;
+            --shadow: 0 10px 40px -10px rgba(11, 110, 79, 0.15);
+            --shadow-lg: 0 25px 50px -12px rgba(11, 110, 79, 0.25);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px; /* Fixed header uchun */
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(11, 110, 79, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.6rem;
+            color: var(--primary);
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--dark);
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            box-shadow: 0 4px 15px rgba(11, 110, 79, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(11, 110, 79, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(135deg, #F0FDFA 0%, #E0F7F5 40%, #F8FAFC 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 168, 150, 0.12) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            margin-bottom: 24px;
+        }
+
+        .hero-badge span {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.2); }
+        }
+
+        .hero h1 {
+            font-size: 3.4rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--gray);
+            margin-bottom: 36px;
+            max-width: 520px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(11, 110, 79, 0.12);
+        }
+
+        .stat-item h3 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-item p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin: 0;
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-card {
+            background: white;
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .doctor-preview {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .doctor-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent-soft));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            border: 3px solid white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .doctor-info h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .doctor-info p {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin: 0;
+        }
+
+        .appointment-mini {
+            background: var(--primary-light);
+            border-radius: 14px;
+            padding: 18px;
+            margin-top: 16px;
+        }
+
+        .appointment-mini h5 {
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+        }
+
+        .time-slots {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .time-slot {
+            background: white;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .time-slot:hover, .time-slot.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .floating-badge {
+            position: absolute;
+            background: white;
+            padding: 12px 18px;
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .floating-badge.top {
+            top: -20px;
+            right: 20px;
+        }
+
+        .floating-badge.bottom {
+            bottom: 30px;
+            left: -30px;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* ========== SERVICES ========== */
+        .section {
+            padding: 100px 0;
+            scroll-margin-top: 100px;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 60px;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: var(--dark);
+        }
+
+        .section-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .service-card {
+            background: white;
+            border: 1px solid #E2E8F0;
+            border-radius: var(--radius);
+            padding: 32px 28px;
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.35s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow);
+            border-color: transparent;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-light);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            margin-bottom: 22px;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover .service-icon {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .service-link {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .service-link:hover {
+            gap: 10px;
+        }
+
+        /* ========== ABOUT ========== */
+        .about {
+            background: var(--light-gray);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.25;
+        }
+
+        .about-content p {
+            color: var(--gray);
+            margin-bottom: 16px;
+            font-size: 1.05rem;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 32px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .feature-text h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .feature-text p {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin: 0;
+        }
+
+        .about-visual {
+            position: relative;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 24px;
+            height: 480px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .experience-badge {
+            position: absolute;
+            bottom: 30px;
+            right: -20px;
+            background: white;
+            padding: 24px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            min-width: 140px;
+        }
+
+        .experience-badge h3 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .experience-badge p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 4px;
+        }
+
+        /* ========== DOCTORS ========== */
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px;
+        }
+
+        .doctor-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid #E2E8F0;
+            transition: all 0.35s ease;
+            text-align: center;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow);
+            border-color: transparent;
+        }
+
+        .doctor-photo {
+            height: 220px;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent-soft));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4.5rem;
+            position: relative;
+        }
+
+        .doctor-card:hover .doctor-photo {
+            background: linear-gradient(135deg, #D1FAE5, #A7F3D0);
+        }
+
+        .doctor-body {
+            padding: 24px 20px;
+        }
+
+        .doctor-body h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .doctor-specialty {
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .doctor-exp {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 16px;
+        }
+
+        .doctor-social {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .social-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .social-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* ========== WHY US ========== */
+        .why-us {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-us::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .why-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .why-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .why-item h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .why-item p {
+            font-size: 0.95rem;
+            opacity: 0.85;
+            line-height: 1.5;
+        }
+
+        /* ========== APPOINTMENT ========== */
+        .appointment {
+            background: var(--light-gray);
+            scroll-margin-top: 100px;
+        }
+
+        .appointment-box {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+        }
+
+        .appointment-info {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .appointment-info h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .appointment-info p {
+            opacity: 0.9;
+            margin-bottom: 30px;
+            font-size: 1.05rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .contact-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .appointment-form {
+            padding: 50px 40px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: all 0.2s;
+            background: #F8FAFC;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(11, 110, 79, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* ========== TESTIMONIALS ========== */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .testimonial-card {
+            background: white;
+            border: 1px solid #E2E8F0;
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover {
+            box-shadow: var(--shadow);
+            border-color: transparent;
+        }
+
+        .stars {
+            color: #FBBF24;
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            letter-spacing: 2px;
+        }
+
+        .testimonial-card p {
+            color: var(--gray);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent-soft));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .author-info h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .author-info span {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* ========== CTA ========== */
+        .cta {
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            color: white;
+            text-align: center;
+            padding: 90px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta h2 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .cta p {
+            font-size: 1.15rem;
+            opacity: 0.85;
+            margin-bottom: 36px;
+            max-width: 560px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: #0F172A;
+            color: #94A3B8;
+            padding: 70px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand .logo {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .footer-brand p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            font-size: 1.1rem;
+        }
+
+        .footer-social a:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .footer-col h4 {
+            color: white;
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul a {
+            transition: color 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .footer-col ul a:hover {
+            color: var(--accent);
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .doctors-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .appointment-box {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 24px;
+                gap: 20px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero {
+                padding: 130px 0 70px;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-stats {
+                gap: 24px;
+            }
+
+            .services-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .doctors-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .floating-badge.bottom {
+                left: 10px;
+            }
+        }
+
+        /* Smooth reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header id="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="#" class="logo">
+                    <div class="logo-icon">✚</div>
+                    NeoMed
+                </a>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Bosh sahifa</a></li>
+                    <li><a href="#services">Xizmatlar</a></li>
+                    <li><a href="#about">Biz haqimizda</a></li>
+                    <li><a href="#doctors">Shifokorlar</a></li>
+                    <li><a href="#contact">Aloqa</a></li>
+                </ul>
+                <a href="#appointment" class="btn btn-primary">Qabulga yozilish</a>
+                <button class="mobile-toggle" id="mobileToggle">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        <span></span>
+                        24/7 Favqulodda yordam
+                    </div>
+                    <h1>Sog‘ligingiz — <span>bizning ustuvor</span> vazifamiz</h1>
+                    <p>NeoMed — zamonaviy uskunalar, tajribali shifokorlar va bemorparvarlik asosida ishlaydigan multi-profil klinika. Har bir bemor uchun individual yondashuv.</p>
+                    <div class="hero-buttons">
+                        <a href="#appointment" class="btn btn-primary">Online qabulga yozilish</a>
+                        <a href="#services" class="btn btn-outline">Xizmatlarni ko‘rish</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <h3>15+</h3>
+                            <p>Yillik tajriba</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>50+</h3>
+                            <p>Malakali shifokor</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>25k+</h3>
+                            <p>Mamnun bemor</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-card">
+                        <div class="doctor-preview">
+                            <div class="doctor-avatar">👨‍⚕️</div>
+                            <div class="doctor-info">
+                                <h4>Dr. John Doe</h4>
+                                <p>Bosh shifokor • Terapevt</p>
+                            </div>
+                        </div>
+                        <div class="appointment-mini">
+                            <h5>Bugungi bo‘sh vaqtlar</h5>
+                            <div class="time-slots">
+                                <div class="time-slot">09:00</div>
+                                <div class="time-slot active">11:30</div>
+                                <div class="time-slot">14:00</div>
+                                <div class="time-slot">16:45</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="floating-badge top">
+                        ✅ 98% mamnuniyat
+                    </div>
+                    <div class="floating-badge bottom">
+                        🏥 12 yo‘nalish
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="services">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-badge">Xizmatlarimiz</div>
+                <h2>To‘liq tibbiy yordam bir joyda</h2>
+                <p>NeoMed klinikada 12 dan ortiq yo‘nalish bo‘yicha professional tibbiy xizmatlar ko‘rsatiladi</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-icon">🩺</div>
+                    <h3>Terapiya</h3>
+                    <p>Umumiy amaliyot shifokori maslahati, surunkali kasalliklar monitoringi va profilaktika.</p>
+                    <a href="#appointment" class="service-link">Qabulga yozilish →</a>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">🦷</div>
+                    <h3>Stomatologiya</h3>
+                    <p>Terapevtik, jarrohlik, ortodontiya va estetik stomatologiya xizmatlari.</p>
+                    <a href="#appointment" class="service-link">Qabulga yozilish →</a>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">👶</div>
+                    <h3>Pediatriya</h3>
+                    <p>0 dan 18 yoshgacha bolalar uchun to‘liq tibbiy kuzatuv va davolash.</p>
+                    <a href="#appointment" class="service-link">Qabulga yozilish →</a>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">👩‍⚕️</div>
+                    <h3>Ginekologiya</h3>
+                    <p>Ayollar salomatligi, homiladorlik kuzatuvi va profilaktik tekshiruvlar.</p>
+                    <a href="#appointment" class="service-link">Qabulga yozilish →</a>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">🫀</div>
+                    <h3>Kardiologiya</h3>
+                    <p>Yurak-qon tomir tizimi diagnostikasi, EKG, EchoKG va davolash.</p>
+                    <a href="#appointment" class="service-link">Qabulga yozilish →</a>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">🔬</div>
+                    <h3>Diagnostika</h3>
+                    <p>Zamonaviy laboratoriya, UZI, rentgen, MRT va CT tekshiruvlari.</p>
+                    <a href="#appointment" class="service-link">Qabulga yozilish →</a>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">🧠</div>
+                    <h3>Nevrologiya</h3>
+                    <p>Asab tizimi kasalliklari diagnostikasi va kompleks davolash.</p>
+                    <a href="#appointment" class="service-link">Qabulga yozilish →</a>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">👁️</div>
+                    <h3>Oftalmologiya</h3>
+                    <p>Ko‘z kasalliklari diagnostikasi, davolash va ko‘rishni tekshirish.</p>
+                    <a href="#appointment" class="service-link">Qabulga yozilish →</a>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">🦴</div>
+                    <h3>Ortopediya</h3>
+                    <p>Suyak-mushak tizimi jarohatlari, artroz va rehabilitatsiya.</p>
+                    <a href="#appointment" class="service-link">Qabulga yozilish →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-visual reveal">
+                    <div class="about-image">🏥</div>
+                    <div class="experience-badge">
+                        <h3>15+</h3>
+                        <p>yillik tajriba</p>
+                    </div>
+                </div>
+                <div class="about-content reveal">
+                    <div class="section-badge">Biz haqimizda</div>
+                    <h2>NeoMed — ishonch va sifat uyg‘unligi</h2>
+                    <p>2010-yildan buyon NeoMed klinikasi bemorlarga yuqori sifatli tibbiy xizmat ko‘rsatib kelmoqda. Bizning maqsadimiz — har bir insonning sog‘ligini saqlash va yaxshilash.</p>
+                    <p>Zamonaviy diagnostika uskunalari, xalqaro standartlarga mos laboratoriya va tajribali mutaxassislar jamoasi — bizning asosiy kuchimiz.</p>
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">⚡</div>
+                            <div class="feature-text">
+                                <h4>Tezkor xizmat</h4>
+                                <p>Navbat kutmasdan qabul</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🛡️</div>
+                            <div class="feature-text">
+                                <h4>Xavfsizlik</h4>
+                                <p>Sterillik va sifat kafolati</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">📱</div>
+                            <div class="feature-text">
+                                <h4>Online qabul</h4>
+                                <p>24/7 online yozilish</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">💚</div>
+                            <div class="feature-text">
+                                <h4>Bemorparvarlik</h4>
+                                <p>Individual yondashuv</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOCTORS -->
+    <section class="section" id="doctors">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-badge">Jamoamiz</div>
+                <h2>Tajribali shifokorlar</h2>
+                <p>Har bir sohada yuqori malakali mutaxassislar sizning xizmatingizda</p>
+            </div>
+            <div class="doctors-grid">
+                <div class="doctor-card reveal">
+                    <div class="doctor-photo">👨‍⚕️</div>
+                    <div class="doctor-body">
+                        <h3>Dr. Akmal Karimov</h3>
+                        <div class="doctor-specialty">Bosh shifokor</div>
+                        <div class="doctor-exp">22 yillik tajriba</div>
+                        <div class="doctor-social">
+                            <a href="#" class="social-btn">📞</a>
+                            <a href="#" class="social-btn">✉️</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="doctor-card reveal">
+                    <div class="doctor-photo">👩‍⚕️</div>
+                    <div class="doctor-body">
+                        <h3>Dr. Dilnoza Rahimova</h3>
+                        <div class="doctor-specialty">Ginekolog</div>
+                        <div class="doctor-exp">15 yillik tajriba</div>
+                        <div class="doctor-social">
+                            <a href="#" class="social-btn">📞</a>
+                            <a href="#" class="social-btn">✉️</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="doctor-card reveal">
+                    <div class="doctor-photo">👨‍⚕️</div>
+                    <div class="doctor-body">
+                        <h3>Dr. Sardor Alimov</h3>
+                        <div class="doctor-specialty">Kardiolog</div>
+                        <div class="doctor-exp">18 yillik tajriba</div>
+                        <div class="doctor-social">
+                            <a href="#" class="social-btn">📞</a>
+                            <a href="#" class="social-btn">✉️</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="doctor-card reveal">
+                    <div class="doctor-photo">👩‍⚕️</div>
+                    <div class="doctor-body">
+                        <h3>Dr. Madina Yusupova</h3>
+                        <div class="doctor-specialty">Pediatr</div>
+                        <div class="doctor-exp">12 yillik tajriba</div>
+                        <div class="doctor-social">
+                            <a href="#" class="social-btn">📞</a>
+                            <a href="#" class="social-btn">✉️</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY US -->
+    <section class="section why-us">
+        <div class="container">
+            <div class="section-header reveal" style="color: white;">
+                <div class="section-badge" style="background: rgba(255,255,255,0.15); color: white;">Nima uchun biz?</div>
+                <h2 style="color: white;">NeoMed ni tanlashning 4 sababi</h2>
+            </div>
+            <div class="why-grid">
+                <div class="why-item reveal">
+                    <div class="why-icon">🏆</div>
+                    <h3>Yuqori sifat</h3>
+                    <p>Xalqaro standartlarga mos uskunalar va xizmat ko‘rsatish sifati</p>
+                </div>
+                <div class="why-item reveal">
+                    <div class="why-icon">👨‍⚕️</div>
+                    <h3>Tajribali jamoa</h3>
+                    <p>50 dan ortiq malakali shifokor va tibbiy xodimlar</p>
+                </div>
+                <div class="why-item reveal">
+                    <div class="why-icon">⏱️</div>
+                    <h3>Tezkor xizmat</h3>
+                    <p>Online qabul va minimal kutish vaqti</p>
+                </div>
+                <div class="why-item reveal">
+                    <div class="why-icon">💰</div>
+                    <h3>Qulay narxlar</h3>
+                    <p>Sifatli xizmatlar uchun raqobatbardosh narxlar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- APPOINTMENT -->
+    <section class="section appointment" id="appointment">
+        <div class="container">
+            <div class="appointment-box reveal">
+                <div class="appointment-info">
+                    <h2>Qabulga yoziling</h2>
+                    <p>Qulay vaqtni tanlang va online tarzda qabulga yoziling. Operatorlarimiz tez orada bog‘lanadi.</p>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <strong>+998 88 425-00-56</strong><br>
+                            <small>24/7 qo‘ng‘iroq qiling</small>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <strong>Toshkent sh., Chilonzor t.</strong><br>
+                            <small>Bunyodkor ko‘chasi, 12</small>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🕐</div>
+                        <div>
+                            <strong>Ish vaqti: 08:00 – 20:00</strong><br>
+                            <small>Yakshanba: 09:00 – 15:00</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="appointment-form">
+                    <form id="appointmentForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Ismingiz</label>
+                                <input type="text" placeholder="To‘liq ismingiz" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Telefon raqam</label>
+                                <input type="tel" placeholder="+998 90 123 45 67" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Yo‘nalish</label>
+                                <select required>
+                                    <option value="">Tanlang...</option>
+                                    <option>Terapiya</option>
+                                    <option>Stomatologiya</option>
+                                    <option>Pediatriya</option>
+                                    <option>Ginekologiya</option>
+                                    <option>Kardiologiya</option>
+                                    <option>Diagnostika</option>
+                                    <option>Nevrologiya</option>
+                                    <option>Oftalmologiya</option>
+                                    <option>Ortopediya</option>
+                                    <option>Boshqa</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Qulay sana</label>
+                                <input type="date" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Izoh (ixtiyoriy)</label>
+                            <textarea placeholder="Muammoingiz yoki qo‘shimcha ma’lumot..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 16px;">
+                            Qabulga yozilish
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section" id="testimonials">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-badge">Fikrlar</div>
+                <h2>Bemorlarimiz nima deyishadi</h2>
+                <p>Minglab odamlar NeoMed klinikaga ishonishadi</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p>«Juda professional jamoa. Shifokorlar e’tiborli va mehribon. Diagnostika natijalari aniq va tezkor chiqadi. Tavsiya qilaman!»</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AK</div>
+                        <div class="author-info">
+                            <h4>Aziza Karimova</h4>
+                            <span>Toshkent</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p>«Bolamni pediatrga olib bordim. Doktor juda yaxshi tushuntirdi va davolash rejasini aniq tuzib berdi. Rahmat NeoMed!»</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SR</div>
+                        <div class="author-info">
+                            <h4>Sardor Rahimov</h4>
+                            <span>Samarqand</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p>«Stomatologiya bo‘limi a’lo darajada. Og‘riqsiz davolash va zamonaviy uskunalar. Endi faqat shu yerga boraman.»</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MN</div>
+                        <div class="author-info">
+                            <h4>Madina Nazarova</h4>
+                            <span>Toshkent</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container reveal">
+            <h2>Sog‘ligingizni bugun tekshiring</h2>
+            <p>Professional shifokorlar jamoasi sizni kutmoqda. Online yoziling yoki qo‘ng‘iroq qiling.</p>
+            <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                <a href="#appointment" class="btn btn-white">Qabulga yozilish</a>
+                <a href="tel:+998712000000" class="btn btn-outline" style="border-color: white; color: white;">📞 +998 71 200-00-00</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <div class="logo-icon">✚</div>
+                        NeoMed
+                    </a>
+                    <p>Zamonaviy multi-profil klinika. Sog‘ligingiz — bizning ustuvor vazifamiz. 2010-yildan buyon ishonchli tibbiy xizmat.</p>
+                    <div class="footer-social">
+                        <a href="#" title="Telegram">✈️</a>
+                        <a href="#" title="Instagram">📷</a>
+                        <a href="#" title="Facebook">📘</a>
+                        <a href="#" title="YouTube">▶️</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Tezkor havolalar</h4>
+                    <ul>
+                        <li><a href="#home">Bosh sahifa</a></li>
+                        <li><a href="#services">Xizmatlar</a></li>
+                        <li><a href="#about">Biz haqimizda</a></li>
+                        <li><a href="#doctors">Shifokorlar</a></li>
+                        <li><a href="#appointment">Qabulga yozilish</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Xizmatlar</h4>
+                    <ul>
+                        <li><a href="#services">Terapiya</a></li>
+                        <li><a href="#services">Stomatologiya</a></li>
+                        <li><a href="#services">Pediatriya</a></li>
+                        <li><a href="#services">Ginekologiya</a></li>
+                        <li><a href="#services">Diagnostika</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col footer-contact">
+                    <h4>Aloqa</h4>
+                    <p>📍 Toshkent sh., Chilonzor t., Bunyodkor ko‘chasi, 12</p>
+                    <p>📞 +998 90 678-09-08</p>
+                    <p>✉️ info@neomed.uz</p>
+                    <p>🕐 Du–Sha: 08:00–20:00<br>Yak: 09:00–15:00</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 NeoMed Klinikasi. Barcha huquqlar himoyalangan.</p>
+                <p>Made with ❤️ for better health</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileToggle.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileToggle.textContent = '☰';
+            });
+        });
+
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Reveal on scroll
+        const reveals = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            reveals.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    el.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        // Form submit - yaxshilangan
+        const appointmentForm = document.getElementById('appointmentForm');
+        if (appointmentForm) {
+            appointmentForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Tugmani o'zgartirish
+                const submitBtn = appointmentForm.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '⏳ Yuborilmoqda...';
+                submitBtn.disabled = true;
+                submitBtn.style.opacity = '0.7';
+
+                // Simulyatsiya (1.2 sekund)
+                setTimeout(() => {
+                    submitBtn.innerHTML = '✅ Muvaffaqiyatli yuborildi!';
+                    submitBtn.style.background = 'linear-gradient(135deg, #059669, #10B981)';
+                    
+                    // Xabar ko'rsatish
+                    alert('✅ Arizangiz muvaffaqiyatli qabul qilindi!\n\nTez orada operatorlarimiz siz bilan bog‘lanadi.\nRahmat, NeoMed!');
+                    
+                    // Formani tozalash
+                    appointmentForm.reset();
+                    
+                    // Tugmani qaytarish
+                    setTimeout(() => {
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                        submitBtn.style.opacity = '1';
+                        submitBtn.style.background = '';
+                    }, 2500);
+                }, 1200);
+            });
+        }
+
+        // Time slot selection
+        document.querySelectorAll('.time-slot').forEach(slot => {
+            slot.addEventListener('click', () => {
+                document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('active'));
+                slot.classList.add('active');
+            });
+        });
+
+        // Barcha "Qabulga yozilish" tugmalarini tekshirish
+        document.querySelectorAll('a[href="#appointment"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.getElementById('appointment');
+                if (target) {
+                    const headerHeight = 90;
+                    const elementPosition = target.getBoundingClientRect().top + window.pageYOffset;
+                    window.scrollTo({
+                        top: elementPosition - headerHeight,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
